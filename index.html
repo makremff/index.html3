@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎬 GigaPub إعلان</title>
+<style>
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+}
+
+.container {
+    width: 90%;
+    max-width: 400px;
+    height: 400px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 40px;
+    color: #333;
+}
+
+button {
+    padding: 20px 50px;
+    font-size: 22px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(to right, #ff7e5f, #feb47b);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+#thanks {
+    display: none;
+    margin-top: 20px;
+    color: green;
+    font-weight: bold;
+}
+
+#ad-container {
+    width: 100%;
+    height: 200px;
+    margin-bottom: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎬 شاهد الإعلان الآن</h2>
+    <div id="ad-container"></div>
+    <button id="watchBtn">شاهد</button>
+    <p id="thanks">✅ شكراً! تمت مشاهدة الإعلان</p>
+</div>
+
+<!-- سكربت GigaPub -->
+<script src="https://ad.gigapub.tech/script?id=1837"></script>
+
+<script>
+const btn = document.getElementById('watchBtn');
+const thanks = document.getElementById('thanks');
+const adContainer = document.getElementById('ad-container');
+
+btn.addEventListener('click', () => {
+    btn.disabled = true;
+    btn.innerText = "جارٍ المشاهدة...";
+
+    // تشغيل الإعلان داخل الحاوية
+    if (window.GigaPub) {
+        GigaPub.displayAd(adContainer, {
+            onComplete: () => {
+                // بعد انتهاء الإعلان
+                thanks.style.display = "block";
+                btn.innerText = "تمت المشاهدة";
+
+                if (window.Telegram?.WebApp) {
+                    Telegram.WebApp.sendData("watched");
+                }
+            }
+        });
+    } else {
+        alert("لم يتم تحميل سكربت GigaPub بعد.");
+        btn.disabled = false;
+        btn.innerText = "شاهد";
+    }
+});
+</script>
+
+</body>
+</html>
